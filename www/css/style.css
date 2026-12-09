@@ -1,0 +1,678 @@
+/* FitTracker Pro - Custom Styles */
+
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --dark-color: #1a1a1a;
+    --light-color: #f8f9fa;
+    --border-radius: 12px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-color);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Loading Screen */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary-color), #0056b3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-icon {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-30px);
+    }
+    60% {
+        transform: translateY(-15px);
+    }
+}
+
+/* App Container */
+.app-container {
+    min-height: 100vh;
+    padding-top: 76px;
+    padding-bottom: 80px;
+}
+
+/* Navigation */
+.navbar {
+    box-shadow: var(--box-shadow);
+    z-index: 1000;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #dee2e6;
+    display: flex;
+    padding: 8px 0;
+    z-index: 1000;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-item {
+    flex: 1;
+    border: none;
+    background: none;
+    color: var(--secondary-color);
+    text-align: center;
+    padding: 8px;
+    transition: var(--transition);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+}
+
+.nav-item i {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.nav-item.active {
+    color: var(--primary-color);
+}
+
+.nav-item:hover {
+    color: var(--primary-color);
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* Main Content */
+.main-content {
+    padding: 20px 0;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Welcome Section */
+.welcome-section {
+    margin-bottom: 24px;
+    padding: 0 16px;
+}
+
+.welcome-section h2 {
+    color: var(--dark-color);
+    font-weight: 700;
+}
+
+/* Section Headers */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 0 16px;
+}
+
+.section-header h5 {
+    margin: 0;
+    color: var(--dark-color);
+    font-weight: 600;
+}
+
+/* Stat Cards */
+.stat-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 20px;
+    box-shadow: var(--box-shadow);
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), #0056b3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+}
+
+.stat-icon i {
+    color: white;
+    font-size: 20px;
+}
+
+.stat-info h4 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+.stat-info p {
+    margin: 0;
+    color: var(--secondary-color);
+    font-size: 14px;
+}
+
+/* Action Buttons */
+.action-btn {
+    background: white;
+    border: 2px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    color: var(--primary-color);
+    text-align: center;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.action-btn i {
+    font-size: 24px;
+}
+
+.action-btn span {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.action-btn:hover, .action-btn:focus {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Activity List */
+.activity-list {
+    padding: 0 16px;
+}
+
+.activity-item {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--box-shadow);
+    display: flex;
+    align-items: center;
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--light-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+}
+
+.activity-info h6 {
+    margin: 0;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.activity-info p {
+    margin: 0;
+    color: var(--secondary-color);
+    font-size: 14px;
+}
+
+.activity-time {
+    margin-left: auto;
+    color: var(--secondary-color);
+    font-size: 12px;
+}
+
+/* Timer Card */
+.timer-card {
+    background: linear-gradient(135deg, var(--success-color), #1e7e34);
+    color: white;
+    border-radius: var(--border-radius);
+    padding: 24px;
+    margin: 0 16px 24px;
+    text-align: center;
+    box-shadow: var(--box-shadow);
+}
+
+.timer-display h2 {
+    font-size: 48px;
+    font-weight: 700;
+    margin: 0;
+    font-family: 'Courier New', monospace;
+}
+
+.timer-display p {
+    margin: 8px 0 0;
+    opacity: 0.9;
+}
+
+.timer-controls {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.timer-controls .btn {
+    min-width: 80px;
+}
+
+/* Workout List */
+.workout-list {
+    padding: 0 16px;
+}
+
+.workout-item {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+}
+
+.workout-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.workout-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.workout-title {
+    font-weight: 600;
+    color: var(--dark-color);
+    margin: 0;
+}
+
+.workout-type {
+    background: var(--primary-color);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.workout-details {
+    color: var(--secondary-color);
+    font-size: 14px;
+    display: flex;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.workout-notes {
+    color: var(--secondary-color);
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* Chart Container */
+.chart-container {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin: 0 16px 24px;
+    box-shadow: var(--box-shadow);
+}
+
+/* Photo Gallery */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    padding: 0 16px;
+}
+
+.photo-item {
+    aspect-ratio: 1;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    position: relative;
+}
+
+.photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    color: white;
+    padding: 12px;
+    font-size: 12px;
+}
+
+/* Measurements List */
+.measurements-list {
+    padding: 0 16px;
+}
+
+.measurement-item {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--box-shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.measurement-type {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.measurement-value {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.measurement-date {
+    color: var(--secondary-color);
+    font-size: 12px;
+}
+
+/* Location Card */
+.location-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin: 0 16px 24px;
+    box-shadow: var(--box-shadow);
+    text-align: center;
+}
+
+.location-info {
+    color: var(--dark-color);
+}
+
+.location-coords {
+    font-family: 'Courier New', monospace;
+    color: var(--secondary-color);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* Saved Locations */
+.saved-locations {
+    padding: 0 16px;
+}
+
+.location-item {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--box-shadow);
+    display: flex;
+    align-items: center;
+}
+
+.location-item i {
+    color: var(--primary-color);
+    margin-right: 12px;
+    font-size: 20px;
+}
+
+.location-details h6 {
+    margin: 0;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.location-details p {
+    margin: 0;
+    color: var(--secondary-color);
+    font-size: 14px;
+}
+
+/* Route Controls */
+.route-controls {
+    padding: 0 16px;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.route-info {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 16px;
+    margin: 0 16px;
+    box-shadow: var(--box-shadow);
+}
+
+.route-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.route-stat:last-child {
+    border-bottom: none;
+}
+
+.route-stat-label {
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+.route-stat-value {
+    color: var(--dark-color);
+    font-weight: 700;
+}
+
+/* Modal Customizations */
+.modal-content {
+    border-radius: var(--border-radius);
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    border-bottom: 1px solid #dee2e6;
+    background: var(--light-color);
+}
+
+.modal-title {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    transition: var(--transition);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Utility Classes */
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.text-muted {
+    color: var(--secondary-color) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 576px) {
+    .container-fluid {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    
+    .timer-display h2 {
+        font-size: 36px;
+    }
+    
+    .stat-card {
+        padding: 16px;
+    }
+    
+    .action-btn {
+        padding: 16px;
+    }
+    
+    .photo-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --light-color: #121212;
+        --dark-color: #ffffff;
+        --secondary-color: #aaaaaa;
+    }
+    
+    body {
+        background-color: var(--light-color);
+        color: var(--dark-color);
+    }
+    
+    .stat-card,
+    .activity-item,
+    .workout-item,
+    .chart-container,
+    .location-card,
+    .location-item,
+    .route-info,
+    .measurement-item {
+        background: #1e1e1e;
+        color: var(--dark-color);
+    }
+    
+    .bottom-nav {
+        background: #1e1e1e;
+        border-top-color: #333;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Touch-friendly design */
+.action-btn,
+.nav-item,
+.workout-item,
+.location-item,
+.measurement-item {
+    min-height: 44px;
+    touch-action: manipulation;
+}
+
+button, .btn {
+    touch-action: manipulation;
+    user-select: none;
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
