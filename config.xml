@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.fittrackerpro.app" version="1.0.0"
+        xmlns="http://www.w3.org/ns/widgets"
+        xmlns:cdv="http://cordova.apache.org/ns/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <name>FitTracker Pro</name>
+    <description>
+        A comprehensive fitness tracking mobile application for monitoring workouts, progress, and health metrics.
+    </description>
+    <author email="dev@fittrackerpro.com" href="http://fittrackerpro.com">
+        FitTracker Pro Development Team
+    </author>
+    <content src="index.html" />
+    <access origin="*" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <allow-intent href="tel:*" />
+    <allow-intent href="sms:*" />
+    <allow-intent href="mailto:*" />
+    <allow-intent href="geo:*" />
+    
+    <!-- Android Platform Configuration -->
+    <platform name="android">
+        <allow-intent href="market:*" />
+        
+        <!-- App Icons -->
+        <icon density="ldpi" src="/www/res/icon/android/icon-36-ldpi.png" />
+        <icon density="mdpi" src="/www/res/icon/android/icon-48-mdpi.png" />
+        <icon density="hdpi" src="/www/res/icon/android/icon-72-hdpi.png" />
+        <icon density="xhdpi" src="/www/res/icon/android/icon-96-xhdpi.png" />
+        
+        <!-- Modern Splash Screen Configuration -->
+        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/icon/android/icon-72-hdpi.png" />
+        <preference name="AndroidWindowSplashScreenBackground" value="#007bff" />
+        
+        <!-- Permissions -->
+        <uses-permission android:name="android.permission.CAMERA" />
+        <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+        <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+        <uses-permission android:name="android.permission.VIBRATE" />
+        <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+        <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    </platform>
+    
+    <!-- iOS Platform Configuration -->
+    <platform name="ios">
+        <allow-intent href="itms:*" />
+        <allow-intent href="itms-apps:*" />
+        
+        <!-- iOS Permissions -->
+        <edit-config target="NSLocationWhenInUseUsageDescription" file="*-Info.plist" mode="merge">
+            <string>FitTracker Pro uses location services to track your workout routes and provide location-based fitness insights.</string>
+        </edit-config>
+        <edit-config target="NSCameraUsageDescription" file="*-Info.plist" mode="merge">
+            <string>FitTracker Pro uses the camera to capture progress photos for your fitness journey.</string>
+        </edit-config>
+    </platform>
+    
+    <!-- Required Plugins (Latest stable versions 2024-2025) -->
+    <plugin name="cordova-plugin-camera" spec="^8.0.0" />
+    <plugin name="cordova-plugin-geolocation" spec="^4.1.0">
+        <variable name="GEOLOCATION_USAGE_DESCRIPTION" value="FitTracker Pro uses location services to track workout routes." />
+    </plugin>
+    <plugin name="cordova-plugin-device-motion" spec="^2.0.1" />
+    <plugin name="cordova-plugin-vibration" spec="^3.1.1" />
+    <plugin name="cordova-plugin-file" spec="^8.1.2" />
+    <plugin name="cordova-plugin-statusbar" spec="^4.0.0" />
+    
+    <!-- Global Preferences -->
+    <preference name="Orientation" value="portrait" />
+    <preference name="DisallowOverscroll" value="true" />
+    <preference name="BackgroundColor" value="0xff1a1a1a" />
+    <preference name="HideKeyboardFormAccessoryBar" value="true" />
+    <preference name="KeyboardDisplayRequiresUserAction" value="false" />
+    <preference name="SplashMaintainAspectRatio" value="true" />
+    <preference name="SplashShowOnlyFirstTime" value="false" />
+    <preference name="SplashScreen" value="screen" />
+    <preference name="SplashScreenDelay" value="3000" />
+    <preference name="AutoHideSplashScreen" value="true" />
+</widget>

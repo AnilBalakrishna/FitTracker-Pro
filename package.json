@@ -1,0 +1,37 @@
+{
+  "name": "fittracker-pro",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Anil Balakrishna",
+  "license": "ISC",
+  "description": "Hybrid fitness tracking mobile app (Apache Cordova, Bootstrap, Chart.js).",
+  "dependencies": {
+    "cordova": "^12.0.0",
+    "http-server": "^14.1.1"
+  },
+  "devDependencies": {
+    "cordova-android": "^14.0.1",
+    "cordova-plugin-camera": "^8.0.0",
+    "cordova-plugin-geolocation": "^4.1.0",
+    "cordova-plugin-device-motion": "^2.0.1",
+    "cordova-plugin-vibration": "^3.1.1",
+    "cordova-plugin-file": "^8.1.2",
+    "cordova-plugin-statusbar": "^4.0.0"
+  },
+  "cordova": {
+    "plugins": {
+      "cordova-plugin-camera": {},
+      "cordova-plugin-geolocation": {
+        "GEOLOCATION_USAGE_DESCRIPTION": "FitTracker Pro uses location services to track workout routes."
+      },
+      "cordova-plugin-device-motion": {},
+      "cordova-plugin-vibration": {},
+      "cordova-plugin-file": {},
+      "cordova-plugin-statusbar": {}
+    }
+  }
+}
